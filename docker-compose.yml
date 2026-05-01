@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: my-ds-jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/workspace
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    command: >
+      jupyter notebook
+      --ip=0.0.0.0
+      --allow-root
+      --no-browser
+      --NotebookApp.token=''
+      --NotebookApp.password=''
+    networks:
+      - ds-network
+
+  workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: my-ds-workspace
+    volumes:
+      - .:/workspace
+    environment:
+      - PYTHONPATH=/workspace
+    working_dir: /workspace
+    command: /bin/bash
+    stdin_open: true
+    tty: true
+    networks:
+      - ds-network
+
+networks:
+  ds-network:
+    driver: bridge

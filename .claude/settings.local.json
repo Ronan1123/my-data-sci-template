@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pip install tomli)",
+      "Bash(python -c \"import tomli; tomli.loads\\(open\\('pyproject.toml'\\).read\\(\\)\\); print\\('✓ pyproject.toml is valid'\\)\")"
+    ]
+  }
+}

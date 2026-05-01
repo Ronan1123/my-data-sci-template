@@ -1,0 +1,14 @@
+{
+  "features": {
+    "codeTools.prioritizeRead": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash:run.*",
+      "Read:.*",
+      "Write:.*",
+      "Glob:.*",
+      "Grep:.*"
+    ]
+  }
+}
